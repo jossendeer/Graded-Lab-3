@@ -1,0 +1,137 @@
+<!-- Jossen Deer (2001616)
+     Web Programming UM2
+     Graded Lab #3 - Rent Receipt Page - https://jossendeer.github.io/Graded-Lab-3/
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rent Receipt Generator</title>
+
+  <!-- Google Fonts & Material Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <h1><span class="material-icons">receipt_long</span> Rent Receipt Generator</h1>
+  </header>
+
+  <main>
+    <!-- ===== Rent Form Section ===== -->
+    <section class="form-section">
+      <h2>Enter Receipt Details</h2>
+
+      <form id="receiptForm">
+        <div class="form-grid">
+          <label>
+            Tenant Name
+            <input type="text" id="tenantName" placeholder="John Deere" maxlength="50" required>
+          </label>
+
+          <label>
+            Phone Number
+            <input type="tel" id="phoneNumber" placeholder="(876) 555-1234" pattern="\(\d{3}\)\s?\d{3}-\d{4}" maxlength="15" required>
+          </label>
+
+          <label>
+            Property Address
+            <input type="text" id="propertyAddress" placeholder="1738 Fetty Street, Kingston" maxlength="100" required>
+          </label>
+
+          <label>
+            Rent Amount (JMD)
+            <input type="number" id="rentAmount" placeholder="50000" min="0" step="0.01" required>
+          </label>
+
+          <label>
+            Rent Period From
+            <input type="date" id="rentFrom" required>
+          </label>
+
+          <label>
+            Rent Period To
+            <input type="date" id="rentTo" required>
+          </label>
+
+          <label>
+            Payment Date
+            <input type="date" id="paymentDate" required>
+          </label>
+
+          <label>
+            Payment Method
+            <select id="paymentMethod" required>
+              <option value="">Select Method</option>
+              <option>Cash</option>
+              <option>Cheque</option>
+              <option>Bank Transfer</option>
+              <option>Online Payment</option>
+            </select>
+          </label>
+
+          <label>
+            Landlord Name
+            <input type="text" id="landlordName" placeholder="Trap Queen" maxlength="50" required>
+          </label>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="action-btn" id="generateBtn">Generate Receipt</button>
+          <button type="button" class="action-btn" id="printBtn">Print</button>
+          <button type="button" class="action-btn" id="downloadBtn">Download</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Generated Receipt Section ===== -->
+    <section class="receipt-section hidden" id="receiptDisplay">
+      <article class="receipt" id="receiptContent">
+        <h2>Rent Receipt</h2>
+        <p class="receipt-id"><strong>Receipt ID:</strong> <span id="rReceiptID"></span></p>
+        <div class="receipt-body">
+          <p><strong>Tenant Name:</strong> <span id="rTenantName"></span></p>
+          <p><strong>Phone Number:</strong> <span id="rPhoneNumber"></span></p>
+          <p><strong>Property Address:</strong> <span id="rPropertyAddress"></span></p>
+          <p><strong>Rent Amount:</strong> <span id="rRentAmount"></span></p>
+          <p><strong>Rent Period:</strong> <span id="rRentPeriod"></span></p>
+          <p><strong>Payment Date:</strong> <span id="rPaymentDate"></span></p>
+          <p><strong>Payment Method:</strong> <span id="rPaymentMethod"></span></p>
+          <p><strong>Landlord:</strong> <span id="rLandlordName"></span></p>
+        </div>
+        <footer>
+          <p>Receipt ID has been generated.</p>
+          <p><em>Thank you for your payment.</em></p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ===== Rent Receipt History Section ===== -->
+    <section class="history-section" id="receiptHistory">
+      <h2>Rent Receipt History</h2>
+      <div id="historyList"></div>
+      <div class="btn-group">
+        <button type="button" class="action-btn" id="clearAllBtn">Clear All History</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Property Management Startup | Designed for CIT2011 Lab 2</p>
+  </footer>
+
+  <!-- JS Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
+
